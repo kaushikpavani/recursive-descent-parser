@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursive Descent Parser Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔄 Recursive Descent Parser Explorer</h1>
+            <p>Visualize how recursive descent parsing builds a syntax tree step-by-step</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Grammar & Controls -->
+            <div class="left-panel">
+                <section class="grammar-section">
+                    <h2>Grammar Rules</h2>
+                    <div class="grammar-selector">
+                        <label for="grammar-dropdown">Select Grammar:</label>
+                        <select id="grammar-dropdown">
+                            <option value="arithmetic">Arithmetic Expressions</option>
+                            <option value="simple-english">Simple English</option>
+                            <option value="json">JSON Values</option>
+                        </select>
+                    </div>
+                    <div id="grammar-display" class="grammar-display"></div>
+                </section>
+
+                <section class="input-section">
+                    <h2>Input Sentence</h2>
+                    <input type="text" id="sentence-input" placeholder="Enter sentence or expression..." value="3 + 4 * 5">
+                    <button id="parse-btn" class="btn btn-primary">Parse</button>
+                    <button id="reset-btn" class="btn btn-secondary">Reset</button>
+                </section>
+
+                <section class="control-section">
+                    <h2>Execution Controls</h2>
+                    <div class="step-controls">
+                        <button id="step-btn" class="btn btn-step" disabled>Next Step</button>
+                        <button id="auto-btn" class="btn btn-auto" disabled>Auto-Step</button>
+                        <button id="pause-btn" class="btn btn-pause" disabled style="display:none;">Pause</button>
+                    </div>
+                    <div class="speed-control">
+                        <label for="speed-slider">Speed:</label>
+                        <input type="range" id="speed-slider" min="100" max="2000" value="500" step="100">
+                        <span id="speed-label">500ms</span>
+                    </div>
+                    <div class="status-display" id="status"></div>
+                </section>
+            </div>
+
+            <!-- Center Panel: Parse Tree & Input -->
+            <div class="center-panel">
+                <section class="input-display">
+                    <h3>Input: <span id="input-display"></span></h3>
+                    <div id="token-list" class="token-list"></div>
+                </section>
+
+                <section class="parse-tree-section">
+                    <h3>Parse Tree</h3>
+                    <div id="parse-tree" class="parse-tree"></div>
+                    <p id="error-display" class="error" style="display:none;"></p>
+                </section>
+            </div>
+
+            <!-- Right Panel: Call Stack -->
+            <div class="right-panel">
+                <section class="call-stack-section">
+                    <h2>Call Stack</h2>
+                    <div id="call-stack" class="call-stack"></div>
+                </section>
+
+                <section class="info-section">
+                    <h3>Current Rule</h3>
+                    <div id="current-rule" class="current-rule">Ready to parse</div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="grammars.js"></script>
+    <script src="parser.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
